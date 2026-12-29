@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
 :root{color-scheme:light;--bg:#f3eee5;--bg2:#3a0b24;--ink:#2a0719;--mute:#6e5560;--gold:#a8742a;--rose:#9c2752;--line:rgba(58,11,36,.13);--glass:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));--sh:inset 0 1px 0 #fff,0 24px 50px -32px rgba(58,11,36,.35)}
+.n{font-family:Jost,'Helvetica Neue',Arial,sans-serif;font-weight:400;font-size:.86em;letter-spacing:.01em;font-variant-numeric:lining-nums}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
@@ -464,6 +465,11 @@ function tick(){const w=roles[ri];
  else{ci++;if(ci>=roles[ri].length){del=true;el.textContent=roles[ri];return setTimeout(tick,2200)}}
  el.textContent=roles[ri].slice(0,Math.max(ci,0));setTimeout(tick,del?40:75)}
 if(!reduce)setTimeout(tick,2200);
+const numEls=document.querySelectorAll('h1,h2,h3,.stat b,.rs b,.cg b,.press b,.facts b,.yr,.sub li b');
+numEls.forEach(el=>{const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);const ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(n=>{if(!/[0-9~]/.test(n.nodeValue))return;const f=document.createDocumentFragment();
+  n.nodeValue.split(/([~+]?[0-9][0-9,.%+\u2011\-]*[0-9%+]|[0-9]|~)/).forEach(p=>{if(!p)return;if(/[0-9~]/.test(p)){const sp=document.createElement('span');sp.className='n';sp.textContent=p;f.appendChild(sp)}else f.appendChild(document.createTextNode(p))});
+  n.parentNode.replaceChild(f,n)})});
 }
 </script>
 </body>
