@@ -11,7 +11,7 @@
 :root{color-scheme:light;--bg:#f3eee5;--bg2:#3a0b24;--ink:#2a0719;--mute:#6e5560;--gold:#a8742a;--rose:#9c2752;--line:rgba(58,11,36,.13);--glass:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.55) 55%,rgba(255,255,255,.7));--sh:inset 0 1px 0 #fff,0 24px 50px -32px rgba(58,11,36,.35)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.65 Jost,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(60vw 50vh at 10% 0%,rgba(156,39,82,.08),transparent 70%),radial-gradient(50vw 50vh at 95% 40%,rgba(168,116,42,.10),transparent 70%),var(--bg)}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;line-height:1.05;margin:0}
 em{font-style:italic;color:var(--gold)}
@@ -49,7 +49,7 @@ a{color:inherit}
   <div class="wrap">
     <nav class="l"><a href="#home">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#expertise">Expertise</a></nav>
     <a class="mono" href="#home"><b>RH</b><small>RIADUL HASAN</small></a>
-    <nav class="r"><a href="#impact">Impact</a><a href="#awards">Awards</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <nav class="r"><a href="#projects">Projects</a><a href="#impact">Impact</a><a href="#awards">Awards</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
     <button class="burger" id="burger" aria-label="Open menu">☰</button>
   </div>
 </header>
@@ -141,10 +141,10 @@ a{color:inherit}
 <style>
 .impact{background:#ebe3d6;border-block:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-.stat{padding:30px 26px}
+.stat{padding:30px 26px;display:flex;flex-direction:column}
 .stat b{display:block;font:500 clamp(44px,5vw,60px)/1 "Cormorant Garamond",serif;color:var(--gold)}
 .stat p{margin:12px 0 0;color:var(--mute);font-size:15px}
-.stat small{display:block;margin-top:10px;font:500 10px Cinzel,serif;letter-spacing:.16em;color:var(--ink)}
+.stat small{display:block;margin-top:auto;padding-top:14px;font:500 10px Cinzel,serif;letter-spacing:.16em;color:var(--ink)}
 @media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.stats{grid-template-columns:1fr}}
 </style>
@@ -201,6 +201,37 @@ a{color:inherit}
     <div class="eyebrow rv">CRAFT &amp; EXPERTISE</div>
     <h2 class="rv">What I bring to <em>the table</em></h2>
     <div class="craft" id="craft"></div>
+  </div>
+</section>
+
+<style>
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.pc{padding:26px 24px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:.35s;min-height:210px}
+.pc:hover,.pc:focus-visible{border-color:var(--gold);transform:translateY(-5px);outline:none}
+.pc small{font:500 10px Cinzel,serif;letter-spacing:.16em;color:var(--gold)}
+.pc h3{font-size:26px}
+.pc p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
+.pc span{font:500 11px Cinzel,serif;letter-spacing:.14em}
+.sub2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.vid{display:block;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#2a0719;text-decoration:none}
+.vid img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
+.vid:hover img{transform:scale(1.04)}
+.vid b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(243,238,229,.92);display:grid;place-items:center;color:var(--bg2);font-size:22px;padding-left:4px}
+.vid small{position:absolute;left:16px;bottom:12px;font:500 10px Cinzel,serif;letter-spacing:.16em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
+.ongoing{padding:26px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
+.ongoing h3{font-size:28px}.ongoing p{margin:0;color:var(--mute);font-size:14.5px}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sub2{grid-template-columns:1fr}}
+@media(max-width:520px){.pgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="eyebrow rv">SELECTED WORK</div>
+    <h2 class="rv">Current <em>Projects</em></h2>
+    <div class="pgrid" id="pg"></div>
+    <div class="sub2">
+      <div class="vid-wrap" style="display:contents" id="vids"></div>
+      <div class="ongoing glass rv"><div class="eyebrow">ONGOING</div><h3>Roshod Fair Price Shop</h3><p>A social enterprise supporting industrial workers and their families with subsidised essentials, with the brand and marketing led by Riad.</p><a class="btn" href="https://roshodfps.com/" target="_blank" rel="noopener" style="align-self:flex-start">VISIT SITE <span aria-hidden="true">↗</span></a></div>
+    </div>
   </div>
 </section>
 
@@ -353,6 +384,14 @@ $('aw').innerHTML=aw.map(a=>`<div class="aw glass rv"><span class="yr">${a[0]}</
 $('courses').innerHTML=courses.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join('');
 $('vol').innerHTML=vol.map(c=>`<li><b>${c[0]}</b><span>${c[1]}</span></li>`).join('');
 $('hob').innerHTML=hob.map(h=>`<span>${h}</span>`).join('');
+const projs=[
+ ["WEBSITE & BRAND","CropsNext","Website and brand build.","https://cropsnext.com/"],
+ ["WEBSITE & BRAND","Equal Wellbeing","Company supporting industry owners and the wellbeing of industrial workers, through CSR, fair-price retail, childcare and nutrition.","https://equalwellbeing.com/"],
+ ["WEBSITE & BRAND","Vesture\u2019s","Online retailer of leather business bags and men\u2019s formal wear, with nationwide cash on delivery.","https://www.vestures.online/"],
+ ["WEBSITE & BRAND","BAYLA","Bangladesh Apparel Youth Leaders Alliance, a group of young apparel professionals working toward a more sustainable industry.","https://bayla.org/"]];
+const vids=["UGQnL2NUK_8","xwVfwXPJZuw"];
+$('pg').innerHTML=projs.map(p=>`<a class="pc glass rv" href="${p[3]}" target="_blank" rel="noopener"><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><span>VISIT SITE \u2197</span></a>`).join('');
+$('vids').innerHTML=vids.map(v=>`<a class="vid rv" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="Watch video on YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt=""><b>\u25b6</b><small>AUDIO-VISUAL PRODUCTION</small></a>`).join('');
 
 document.querySelectorAll('.item button').forEach(b=>b.addEventListener('click',()=>{const it=b.parentElement;const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 
@@ -365,7 +404,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const links=[...nav.querySelectorAll('nav a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['home','about','journey','expertise','impact','awards','education','contact'].forEach(id=>$(id)&&spy.observe($(id)));
+['home','about','journey','expertise','projects','impact','awards','education','contact'].forEach(id=>$(id)&&spy.observe($(id)));
 
 const el=$('role');let ri=0,ci=roles[0].length,del=true;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
