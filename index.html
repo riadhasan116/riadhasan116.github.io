@@ -212,7 +212,7 @@ a{color:inherit}
 .pc h3{font-size:26px}
 .pc p{margin:0;color:var(--mute);font-size:14.5px;flex:1}
 .pc span{font:500 11px Cinzel,serif;letter-spacing:.14em}
-.sub2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:18px}
+.sub2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
 .vid{display:block;position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9;background:#2a0719;text-decoration:none}
 .vid img{width:100%;height:100%;object-fit:cover;display:block;transition:.5s}
 .vid:hover img{transform:scale(1.04)}
@@ -220,7 +220,31 @@ a{color:inherit}
 .vid small{position:absolute;left:16px;bottom:12px;font:500 10px Cinzel,serif;letter-spacing:.16em;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.7)}
 .ongoing{padding:26px 24px;display:flex;flex-direction:column;gap:10px;justify-content:center}
 .ongoing h3{font-size:28px}.ongoing p{margin:0;color:var(--mute);font-size:14.5px}
-@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sub2{grid-template-columns:1fr}}
+.duo{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px;align-items:stretch}
+.rosh{padding:clamp(24px,3vw,38px)}
+.rosh h3{font-size:clamp(30px,3.4vw,42px);margin:12px 0 12px}
+.rosh>p{margin:0 0 14px;color:var(--ink);font-size:16px;max-width:60ch}
+.rs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.rs div{border-top:1px solid var(--line);padding-top:12px}
+.rs b{display:block;font:500 clamp(28px,3vw,38px)/1 "Cormorant Garamond",serif;color:var(--gold)}
+.rs span{font-size:13px;color:var(--mute)}
+.note{font-size:12.5px;color:var(--mute);margin:0 0 20px}
+.press{display:grid;gap:0;margin:6px 0 22px;border-top:1px solid var(--line)}
+.press a{display:block;text-decoration:none;padding:14px 0;border-bottom:1px solid var(--line)}
+.press a:hover b{color:var(--gold)}
+.press small{font:500 10px Cinzel,serif;letter-spacing:.15em;color:var(--gold)}
+.press b{display:block;font:500 20px/1.2 "Cormorant Garamond",serif;margin:4px 0;transition:.3s}
+.press p{margin:0;color:var(--mute);font-size:14px}
+.limrs{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.limrs img{width:100%;display:block;border-bottom:1px solid var(--line);max-height:420px;object-fit:cover;object-position:top}
+.limrs .in2{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px;flex:1}
+.limrs h3{font-size:clamp(26px,2.8vw,34px)}
+.limrs p{margin:0;color:var(--mute);font-size:15px}
+.limrs ul{margin:0;padding-left:18px;font-size:14.5px}.limrs li{margin-bottom:5px}.limrs li::marker{color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+@media(max-width:1000px){.duo{grid-template-columns:1fr}}
+@media(max-width:520px){.rs{grid-template-columns:1fr}}
+@media(max-width:1000px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.sub2{grid-template-columns:1fr}}
 @media(max-width:520px){.pgrid{grid-template-columns:1fr}}
 </style>
 <section class="sec" id="projects">
@@ -230,7 +254,34 @@ a{color:inherit}
     <div class="pgrid" id="pg"></div>
     <div class="sub2">
       <div class="vid-wrap" style="display:contents" id="vids"></div>
-      <div class="ongoing glass rv"><div class="eyebrow">ONGOING</div><h3>Roshod Fair Price Shop</h3><p>A social enterprise supporting industrial workers and their families with subsidised essentials, with the brand and marketing led by Riad.</p><a class="btn" href="https://roshodfps.com/" target="_blank" rel="noopener" style="align-self:flex-start">VISIT SITE <span aria-hidden="true">↗</span></a></div>
+      
+    <div class="duo">
+      <div class="rosh glass rv">
+        <div class="eyebrow">ONGOING WORK</div>
+        <h3>Roshod Fair Price Shop</h3>
+        <p>Roshod, part of Equal Wellbeing Limited, is a Bangladeshi social enterprise for industrial workers, especially in ready-made garments, and their families. It gives workers affordable essentials and financial services, and helps factory owners run a more productive and profitable business.</p>
+        <p>Its programmes cover zero-interest credit and digital payments, a subsidised nutrition food project, an insurance scheme for healthcare and financial protection, and a plastic-free shopping drive that rewards workers for returning bottles.</p>
+        <div class="rs"><div><b>60,000+</b><span>lives directly impacted</span></div><div><b>240,000+</b><span>people with better nutrition</span></div><div><b>5%</b><span>average monthly savings</span></div></div>
+        <p class="note">Figures as stated on roshodfps.com.</p>
+        <div class="eyebrow" style="margin-bottom:6px">IN THE NEWS</div>
+        <div class="press">
+          <a href="https://www.tbsnews.net/economy/corporates/roshod-wellbeing-ltd-and-norpknit-industries-ltd-pearl-global-collaborate-enhance" target="_blank" rel="noopener"><small>THE BUSINESS STANDARD · AUG 2023</small><b>Well-being centres with Norpknit Industries</b><p>Roshod and Norpknit Industries Ltd, Pearl Global agreed to set up three well-being centres, including fair price shops, for about 10,000 factory workers. Shops stock 100+ brands at up to 10% below MRP, with credit for up to a month.</p></a>
+          <a href="https://www.tbsnews.net/economy/corporates/roshod-ltd-everbright-sweater-ltd-forge-alliance-introduce-fair-price-shops" target="_blank" rel="noopener"><small>THE BUSINESS STANDARD · APR 2024</small><b>Fair price shops with Everbright Sweater</b><p>Roshod and Everbright Sweater Ltd signed an agreement to open fair price shops for Everbright workers, on the same terms, as part of both companies’ CSR work.</p></a>
+          <a href="https://www.dhakatribune.com/business/359789/roshod-well-being-guardian-life-to-launch" target="_blank" rel="noopener"><small>DHAKA TRIBUNE · SEP 2024</small><b>Life insurance with Guardian Life</b><p>Roshod and Guardian Life Insurance Ltd announced cover for factory workers, including medical, life and accident benefits and 24/7 doctor support, backed by everyday use of Roshod services.</p></a>
+        </div>
+        <a class="btn" href="https://roshodfps.com/" target="_blank" rel="noopener">VISIT ROSHOD <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="limrs glass rv">
+        <img loading="lazy" src="limrs-cover.jpg" alt="Cover of the LIMRS Brand Manager workplan">
+        <div class="in2">
+          <div class="eyebrow">PROPOSAL</div>
+          <h3>LIMRS Construction &amp; Interior: Brand Manager’s 30-Day Workplan</h3>
+          <p>A practical 30-day research and planning system for stronger proof, clearer messaging and measurable channel growth, ending in a 90-day content and campaign roadmap.</p>
+          <ul><li>Weeks 1–2: audit every channel, the funnel and past spend, then build brand voice, messaging pillars and a content calendar.</li><li>Weeks 3–4: full case studies, a review drive, one signature campaign, UTM lead tracking and a day-30 report.</li><li>Day-30 targets: 5 case studies, 3 video testimonials, 12 core content assets, 10 review requests, 100% of enquiry forms tagged.</li></ul>
+          <div class="btns"><a class="btn" href="LIMRS-Brand-Manager-Proposal.pdf" target="_blank" rel="noopener">VIEW PDF <span aria-hidden="true">↗</span></a><a class="btn" href="LIMRS-Brand-Manager-Proposal.pdf" download>DOWNLOAD</a></div>
+        </div>
+      </div>
+    </div>
     </div>
   </div>
 </section>
