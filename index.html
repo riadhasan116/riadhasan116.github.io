@@ -254,6 +254,9 @@ a{color:inherit}
   <div class="wrap">
     <div class="eyebrow rv">SELECTED WORK</div>
     <h2 class="rv">Current <em>Projects</em></h2>
+    <h3 class="rv" style="font-size:clamp(28px,3vw,36px);margin:0 0 18px">Nidus Lab <em>USA</em></h3>
+    <div class="pgrid" id="npg" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"></div>
+    <h3 class="rv" style="font-size:clamp(28px,3vw,36px);margin:44px 0 18px">More <em>projects</em></h3>
     <div class="pgrid" id="pg"></div>
     <div class="sub2">
       <div class="vid-wrap" style="display:contents" id="vids"></div>
@@ -477,7 +480,15 @@ const projs=[
  ["WEBSITE & BRAND","Vesture\u2019s","Online retailer of leather business bags and men\u2019s formal wear, with nationwide cash on delivery.","https://www.vestures.online/"],
  ["WEBSITE & BRAND","BAYLA","Bangladesh Apparel Youth Leaders Alliance, a group of young apparel professionals working toward a more sustainable industry.","https://bayla.org/"]];
 const vids=["UGQnL2NUK_8","xwVfwXPJZuw"];
-$('pg').innerHTML=projs.map(p=>`<a class="pc glass rv" href="${p[3]}" target="_blank" rel="noopener"><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><span>VISIT SITE \u2197</span></a>`).join('');
+const nprojs=[
+ ["IT SOLUTIONS","NidusLab","Custom software, AI-powered automation and end-to-end digital solutions, from web and mobile apps to data engineering.","https://niduslab.com/"],
+ ["HR SOFTWARE","NidusTime","HR software for online attendance, leave, payroll, employee management and project tracking.","https://nidustime.com/"],
+ ["JOB PLATFORM","NidusJob","AI-powered job marketplace in Bangladesh, connecting employers with job seekers.","https://nidusjob.com/"],
+ ["ONLINE LEARNING","NidusCareer","Career-focused online courses, live webinars and certificates taught by industry experts.","https://niduscareer.com/"],
+ ["BUSINESS SOFTWARE","NidusERP","Sales, purchases, inventory, expenses, banking and budgets on one multi-currency ledger.","https://niduserp.com/"]];
+const card=p=>`<a class="pc glass rv" href="${p[3]}" target="_blank" rel="noopener"><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><span>VISIT SITE \u2197</span></a>`;
+$('npg').innerHTML=nprojs.map(card).join('');
+$('pg').innerHTML=projs.map(card).join('');
 $('vids').innerHTML=vids.map(v=>`<a class="vid rv" href="https://www.youtube.com/watch?v=${v}" target="_blank" rel="noopener" aria-label="Watch video on YouTube"><img loading="lazy" src="https://i.ytimg.com/vi/${v}/hqdefault.jpg" alt=""><b>\u25b6</b><small>AUDIO-VISUAL PRODUCTION</small></a>`).join('');
 
 document.querySelectorAll('.item button').forEach(b=>b.addEventListener('click',()=>{const it=b.parentElement;const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
