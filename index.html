@@ -50,7 +50,7 @@ a{color:inherit}
   <div class="wrap">
     <nav class="l"><a href="#home">Home</a><a href="#about">About</a><a href="#journey">Journey</a><a href="#expertise">Expertise</a></nav>
     <a class="mono" href="#home"><b>RH</b><small>RIADUL HASAN</small></a>
-    <nav class="r"><a href="#projects">Projects</a><a href="#impact">Impact</a><a href="#awards">Awards</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+    <nav class="r"><a href="#projects">Projects</a><a href="#gallery">Gallery</a><a href="#impact">Impact</a><a href="#awards">Awards</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
     <button class="burger" id="burger" aria-label="Open menu">☰</button>
   </div>
 </header>
@@ -290,6 +290,39 @@ a{color:inherit}
 </section>
 
 <style>
+.ggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gi{all:unset;box-sizing:border-box;position:relative;display:block;cursor:zoom-in;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/3;background:#e6ddd0;box-shadow:var(--sh)}
+.gi[hidden]{display:none}
+.gi img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;transition:transform .5s}
+.gi:hover img,.gi:focus-visible img{transform:scale(1.05)}
+.gi:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.gi span{position:absolute;inset:auto 0 0 0;padding:34px 16px 12px;background:linear-gradient(transparent,rgba(42,7,25,.82));color:#f3eee5;font-size:14px;line-height:1.35}
+.gmore{text-align:center;margin-top:30px}.gmore .btn{cursor:pointer;color:var(--ink)}.gmore .btn:hover,.gmore .btn:focus-visible{color:#f3eee5}
+.lb{border:0;padding:0;margin:0;width:100%;height:100%;max-width:100%;max-height:100%;background:rgba(26,4,15,.95);color:#f3eee5}
+.lb[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.lb img{max-width:92vw;max-height:76vh;border-radius:10px;display:block}
+.lb p{margin:0;padding:0 20px;text-align:center;font-size:15px}
+.lb .bar{display:flex;gap:14px}
+.lb button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(243,238,229,.45);background:none;color:inherit;font-size:20px;cursor:pointer}
+.lb button:hover,.lb button:focus-visible{border-color:var(--gold);color:#e0b46a;outline:none}
+@media(max-width:900px){.ggrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gi{border-radius:14px}.gi span{font-size:12px;padding:26px 10px 8px}}
+@media(max-width:480px){.ggrid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="gallery" style="background:#ebe3d6">
+  <div class="wrap">
+    <div class="eyebrow rv">MOMENTS FROM THE WORK</div>
+    <h2 class="rv">Photo <em>Gallery</em></h2>
+    <div class="ggrid" id="gg"></div>
+    <div class="gmore"><button class="btn" type="button" id="gmore"></button></div>
+  </div>
+  <dialog class="lb" id="lb" aria-label="Photo viewer">
+    <img id="lbimg" src="data:," alt="">
+    <p id="lbcap"></p>
+    <div class="bar"><button type="button" id="lbprev" aria-label="Previous photo">&#8249;</button><button type="button" id="lbclose" aria-label="Close">&#10005;</button><button type="button" id="lbnext" aria-label="Next photo">&#8250;</button></div>
+  </dialog>
+</section>
+
+<style>
 .quote{padding:clamp(60px,9vw,110px) 0;text-align:center}
 .quote p{font:400 clamp(30px,4.4vw,52px)/1.15 "Cormorant Garamond",serif;max-width:22ch;margin:16px auto 0}
 .quote .eyebrow{justify-content:center}.quote .eyebrow::before{content:"";width:46px;height:1px;background:var(--gold)}
@@ -449,6 +482,50 @@ $('vids').innerHTML=vids.map(v=>`<a class="vid rv" href="https://www.youtube.com
 
 document.querySelectorAll('.item button').forEach(b=>b.addEventListener('click',()=>{const it=b.parentElement;const o=it.classList.toggle('open');b.setAttribute('aria-expanded',o)}));
 
+// Photo gallery: [file name in the gallery folder, caption]. Add, remove or reorder lines here.
+const photos=[
+ ["mondol-fair-price-shop-opening","Mondol Fair Price Shop opening"],
+ ["mondol-fair-price-shop-signing","Mondol Fair Price Shop signing"],
+ ["photo-11","MoU signing with Everbright Sweater Limited"],
+ ["supply-signing","Supply signing ceremony with Remark HB"],
+ ["photo-10","Addressing a gathering"],
+ ["photo-01","BAYLA Future Summit"],
+ ["photo-08","Bangladesh Startup Connect"],
+ ["photo-15","At the Smartverse technology congress"],
+ ["fair-price-shop-signing-gbal","Fair Price Shop signing, GBAL"],
+ ["ewl-team-training","EWL team training"],
+ ["team-equal-wellbeing","Team Equal Wellbeing"],
+ ["ewl-meeting-with-walton","EWL meeting with Walton"],
+ ["photo-07","Roshod Wellbeing MoU signing"],
+ ["photo-03","Training of Trainers programme"],
+ ["photo-06","Team session"],
+ ["team-reward","Team reward"],
+ ["team","With the team"],
+ ["photo-16","With fellow professionals at an event"],
+ ["photo-13","At Bangladesh Export Processing Zones Authority"],
+ ["photo-14","Document signing"],
+ ["photo-04","Store visit"],
+ ["photo-05","At a Roshod shop"],
+ ["photo-09","Team meeting"],
+ ["photo-12","Planning meeting"],
+ ["photo-02","Group work at an event"]];
+const FIRST=12;
+$('gg').innerHTML=photos.map((p,i)=>`<button type="button" class="gi" data-i="${i}"${i>=FIRST?' hidden':''}><img loading="lazy" src="gallery/${p[0]}.jpg" alt="${p[1]}"><span>${p[1]}</span></button>`).join('');
+const more=$('gmore'),tiles=[...$('gg').children];let all=false;
+const label=()=>more.textContent=all?'SHOW FEWER':`SHOW ALL ${photos.length} PHOTOS`;
+label();more.hidden=photos.length<=FIRST;
+more.addEventListener('click',()=>{all=!all;tiles.forEach((t,i)=>t.hidden=!all&&i>=FIRST);label();if(!all)$('gallery').scrollIntoView()});
+const lb=$('lb');let cur=0,sx=0;
+const show=i=>{cur=(i+photos.length)%photos.length;$('lbimg').src=`gallery/${photos[cur][0]}.jpg`;$('lbimg').alt=photos[cur][1];$('lbcap').textContent=`${photos[cur][1]} \u00b7 ${cur+1} / ${photos.length}`};
+$('gg').addEventListener('click',e=>{const t=e.target.closest('.gi');if(t){show(+t.dataset.i);lb.showModal()}});
+$('lbprev').addEventListener('click',()=>show(cur-1));
+$('lbnext').addEventListener('click',()=>show(cur+1));
+$('lbclose').addEventListener('click',()=>lb.close());
+lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1)});
+lb.addEventListener('touchstart',e=>sx=e.changedTouches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(cur+(d<0?1:-1))},{passive:true});
+
 const nav=$('nav');
 $('burger').addEventListener('click',()=>nav.classList.toggle('open'));
 nav.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>nav.classList.remove('open')));
@@ -458,7 +535,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 const links=[...nav.querySelectorAll('nav a')];
 const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
-['home','about','journey','expertise','projects','impact','awards','education','contact'].forEach(id=>$(id)&&spy.observe($(id)));
+['home','about','journey','expertise','projects','gallery','impact','awards','education','contact'].forEach(id=>$(id)&&spy.observe($(id)));
 
 const el=$('role');let ri=0,ci=roles[0].length,del=true;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
